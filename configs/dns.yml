@@ -1,0 +1,12 @@
+# Simple DNS map for hostname -> record
+example.com:
+  type: A
+  value: 192.168.10.10
+
+www.example.com:
+  type: CNAME
+  value: example.com
+
+api.internal:
+  type: A
+  value: 10.0.5.5

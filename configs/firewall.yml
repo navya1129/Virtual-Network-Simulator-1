@@ -1,0 +1,22 @@
+# Ordered firewall rules - processed top to bottom
+# action: allow | deny
+# protocol: TCP | UDP | ANY
+# src: IP or CIDR
+# dst_port: int or "start-end"
+
+- action: deny
+  protocol: TCP
+  src: 203.0.113.0/24
+  dst_port: 22
+
+- action: deny
+  protocol: ANY
+  src: 10.1.1.5/32
+  dst_port: 80
+
+- action: allow
+  protocol: TCP
+  src: 0.0.0.0/0
+  dst_port: 80
+
+# If none matches default allow applies
